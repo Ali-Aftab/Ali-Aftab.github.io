@@ -36,7 +36,7 @@ a:hover { text-decoration-thickness: 4px; }
 .hero nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 h1 {
-    margin: clamp(1rem, 3vw, 2.5rem) 0 clamp(1.5rem, 3vw, 2.5rem) -0.02em;
+    margin: clamp(1rem, 2.5vw, 2rem) 0 clamp(0.75rem, 1.5vw, 1.25rem) -0.02em;
     font-size: min(22.4vw, 19.4rem);
     font-weight: 700;
     line-height: 0.85;
@@ -44,6 +44,12 @@ h1 {
     white-space: nowrap;
     color: var(--yellow);
 }
+
+.tagline { margin-bottom: clamp(1.75rem, 3.5vw, 3rem); text-align: center; }
+.tagline p { font-size: clamp(2.125rem, 5.4vw, 4.75rem); font-weight: 600; line-height: 1.1; }
+.tagline .social { justify-content: center; gap: clamp(1.25rem, 2.5vw, 2.25rem); margin-top: clamp(0.75rem, 1.5vw, 1.25rem); }
+.tagline .social a { width: auto; }
+.tagline .icon { width: auto; height: clamp(2.25rem, 3.4vw, 3rem); }
 
 .intro {
     display: grid;
@@ -59,8 +65,6 @@ h1 {
 .intro-text p + p { margin-top: 1em; }
 .intro img { width: 100%; }
 .intro h2 { margin-bottom: 1rem; }
-.intro .social a { color: var(--black); }
-.intro .social a:hover { background: var(--yellow); border-radius: 50%; }
 
 .button {
     display: inline-block;
@@ -99,20 +103,19 @@ h3 { font-size: 1.625rem; font-weight: 700; line-height: 1.25; }
 .tech { max-width: 40rem; margin-top: 0.4rem; color: var(--grey); font-size: 1.0625rem; }
 
 /* Projects */
-.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; }
-.project-main { grid-column: 1 / -1; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; margin-top: 2rem; }
 .shot { position: relative; overflow: hidden; border: 1px solid var(--line); }
 .shot img { width: 100%; }
 .project h3 { margin-top: 1.1rem; }
 .project p { max-width: 36rem; margin-top: 0.3rem; }
 .links { display: flex; flex-wrap: wrap; background: var(--black); color: var(--white); font-weight: 600; }
-.links a { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.25rem; text-decoration: none; }
+.links a { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0.9rem; font-size: 1.0625rem; text-decoration: none; }
 .links a:hover { background: var(--yellow); color: var(--black); }
 .links a:focus-visible { outline-offset: -4px; }
 
 /* With a mouse, links slide up over the screenshot; on touch screens they always show */
 @media (hover: hover) {
-    .links { position: absolute; inset: auto 0 0; transform: translateY(100%); transition: transform 0.2s ease-out; }
+    .links { position: absolute; inset: auto 0 0; transform: translateY(calc(100% + 2px)); transition: transform 0.2s ease-out; }
     .project:hover .links, .project:focus-within .links { transform: none; }
 }
 
