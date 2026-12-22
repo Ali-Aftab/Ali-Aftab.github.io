@@ -9,7 +9,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; -webkit-text-size-adjust: 100%; }
 
 body {
     margin: 0;
@@ -28,12 +28,15 @@ a:hover { text-decoration-thickness: 4px; }
 
 .wrap { max-width: 70rem; margin: 0 auto; padding: 0 var(--gutter); }
 
+/* Menu: stays at the top while scrolling */
+.site-nav { position: sticky; top: 0; z-index: 10; background: var(--black); color: var(--white); border-bottom: 1px solid #333; font-weight: 600; }
+.site-nav .wrap { display: flex; gap: 1.75rem; }
+.site-nav a { padding: 0.9rem 0; text-decoration: none; }
+.site-nav a:hover { color: var(--yellow); }
+
 /* Hero */
 .hero { padding-bottom: clamp(1.25rem, 5vw, 4rem); background: var(--black); color: var(--white); overflow: hidden; }
 
-.hero nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; padding: 1.5rem 0; font-weight: 600; }
-.hero nav a { text-decoration: none; }
-.hero nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 h1 {
     margin: clamp(1rem, 2.5vw, 2rem) 0 0.5rem;
@@ -156,6 +159,7 @@ footer .social { margin: 2.5rem 0 0 -0.7rem; }
 }
 
 @media (max-width: 640px) {
+    .site-nav .wrap { justify-content: space-between; gap: 0.5rem; font-size: 0.9375rem; }
     .intro { grid-template-columns: minmax(0, 1fr); }
     .intro img { width: 12rem; }
     .job, .school { grid-template-columns: minmax(0, 1fr); }
