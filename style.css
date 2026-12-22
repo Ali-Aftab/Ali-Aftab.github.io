@@ -29,10 +29,15 @@ a:hover { text-decoration-thickness: 4px; }
 .wrap { max-width: 70rem; margin: 0 auto; padding: 0 var(--gutter); }
 
 /* Menu: stays at the top while scrolling */
-.site-nav { position: sticky; top: 0; z-index: 10; background: var(--black); color: var(--white); border-bottom: 1px solid #333; font-weight: 600; }
-.site-nav .wrap { display: flex; gap: 1.75rem; }
+.site-nav { position: sticky; top: 0; z-index: 10; background: var(--black); color: var(--white); font-weight: 600; }
+.site-nav .wrap { display: flex; align-items: center; gap: 1.75rem; }
+
 .site-nav a { padding: 0.9rem 0; text-decoration: none; }
 .site-nav a:hover { color: var(--yellow); }
+
+/* Small photo that sits on the bottom edge of the bar and links back to the top */
+.site-nav .home { flex: none; align-self: flex-end; width: 2.75rem; height: 3.25rem; padding: 0; }
+.site-nav .home img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Hero */
 .hero { padding-bottom: clamp(1.25rem, 5vw, 4rem); background: var(--black); color: var(--white); overflow: hidden; }
@@ -160,10 +165,16 @@ footer .social { margin: 2.5rem 0 0 -0.7rem; }
 
 @media (max-width: 640px) {
     .site-nav .wrap { justify-content: space-between; gap: 0.5rem; font-size: 0.9375rem; }
+    .site-nav .home { width: 2.25rem; height: 2.75rem; }
     .intro { grid-template-columns: minmax(0, 1fr); }
     .intro img { width: 12rem; }
     .job, .school { grid-template-columns: minmax(0, 1fr); }
     .projects { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 370px) {
+    .site-nav .wrap { gap: 0.25rem; font-size: 0.8125rem; }
+    .site-nav .home { width: 1.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .links { transition: none; } }
