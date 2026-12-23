@@ -167,7 +167,7 @@ footer .social { margin: 2.5rem 0 0 -0.7rem; }
     .site-nav .wrap { justify-content: space-between; gap: 0.5rem; font-size: 0.9375rem; }
     .site-nav .home { width: 2.25rem; height: 2.75rem; }
     .intro { grid-template-columns: minmax(0, 1fr); }
-    .intro img { width: 12rem; }
+    .intro img { width: 12rem; margin: 0 auto; }
     .job, .school { grid-template-columns: minmax(0, 1fr); }
     .projects { grid-template-columns: minmax(0, 1fr); }
 }
